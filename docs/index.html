@@ -199,7 +199,7 @@
 and Visualization Techniques<br>(Universidad de Buenos Aires)</p>
 <p>Rafael Ballester<br>
 <a href="mailto:rafael.ballester@ie.edu">rballester@faculty.ie.edu</a></p>
-<p>August 3, 2026</p>
+<p>August 3-4, 2026</p>
 <p>Slides at: <a href="https://rballester.github.io/uba_winter_school">rballester.github.io/uba_winter_school</a></p>
 </section>
 
@@ -936,6 +936,12 @@ A=\begin{bmatrix} -2.37 &amp; -1.31 \\ -1.25 &amp; -0.34 \\ 1.28 &amp; 0.48 \end
 <li>Using that k, pick and plot k representative members using the two methods we’ve seen: centroids of k-means, and medoids of k-medoids</li>
 <li>Are the results interesting? Do the centroids look plausible?</li>
 </ol>
+</section>
+<section id="activity-1-solutions" class="slide level2 center">
+<h2>Activity 1 Solutions</h2>
+<ul>
+<li><a href="https://colab.research.google.com/drive/1b9eZxEjC8xu361dCZzOi8zQkG-sNOMrX?usp=sharing">Solutions</a></li>
+</ul>
 </section></section>
 <section>
 <section id="part-2-factorization-methods" class="title-slide slide level1 center">
@@ -1257,23 +1263,48 @@ A=\begin{bmatrix} -2.37 &amp; -1.31 \\ -1.25 &amp; -0.34 \\ 1.28 &amp; 0.48 \end
 <section id="activity-2a" class="slide level2 center">
 <h2>Activity 2a)</h2>
 <div class="box-warm">
-<p>Load <a href="https://colab.research.google.com/drive/1B7TzHrbNSLu7DmDB8cZFhzFdQlHekwGe?usp=sharing">dataset 1</a> (precipitation over space). Based on these simulations, you have bought four moisture sensors to place in the real world. You want to be able to identify weather patterns as best as possible using these four readings alone. Where would you place each sensor?</p>
+<p>Load <a href="https://colab.research.google.com/drive/1B7TzHrbNSLu7DmDB8cZFhzFdQlHekwGe?usp=sharing">dataset 1</a> (precipitation over space). Based on these simulations, you have bought four precipitation sensors to place in the real world. You want to be able to identify weather patterns as best as possible using these four readings alone. Where would you place each sensor?</p>
 </div>
 <div class="box-rose">
 <p><em>Hint: we don’t want to simply use the four locations with the highest variance across members. Why?</em></p>
 </div>
 </section>
+<section id="activity-2a-solutions" class="slide level2 center">
+<h2>Activity 2a) Solutions</h2>
+<ul>
+<li><a href="https://colab.research.google.com/drive/1b9eZxEjC8xu361dCZzOi8zQkG-sNOMrX?usp=sharing">Solutions</a></li>
+</ul>
+<p align="center">
+<img src="figures/activity_2a_solutions.png" alt="Activity 2a Solutions" width="45%">
+</p>
+</section>
 <section id="activity-2b" class="slide level2 center">
 <h2>Activity 2b)</h2>
 <div class="box-warm">
-<p>(same dataset)</p>
+<p>(same dataset: precipitation)</p>
 <ol type="1">
 <li>Run PCA, truncate to <span class="math inline">\(r = 2\)</span> PCs</li>
-<li>Run MaxVol to select <span class="math inline">\(k = 9\)</span> prototypes</li>
-<li>Visualize them on a 3 x 3 grid</li>
-<li>Bonus: show a 2D space with thumbnail of each member at its 2D PCA position, and highlight the ones MaxVol selected</li>
+<li>Show each member on a 2D grid as a thumbnail at its PCA position</li>
 </ol>
 </div>
+<div class="box-green">
+<p>Bonus: run MaxVol to select <span class="math inline">\(k = 9\)</span> prototypes, then highlight these on the 2D plot</p>
+</div>
+</section>
+<section id="activity-2b-solutions" class="slide level2 center">
+<h2>Activity 2b) Solutions</h2>
+<ul>
+<li><a href="https://colab.research.google.com/drive/1a3PcNnk54LfpvDWnz6JAMouz38g02EHS?usp=sharing">Solutions</a></li>
+</ul>
+<p align="center">
+<img src="figures/activity_2b_solutions_1.png" alt="Activity 2b Solutions" width="45%">
+</p>
+</section>
+<section id="activity-2b-solutions-bonus" class="slide level2 center">
+<h2>Activity 2b) Solutions (bonus)</h2>
+<p align="center">
+<img src="figures/activity_2b_solutions_2.png" alt="Activity 2b Solutions (bonus)" width="65%">
+</p>
 </section>
 <section id="section-1" class="slide level2 center">
 <h2></h2>
@@ -1577,6 +1608,15 @@ A=\begin{bmatrix} -2.37 &amp; -1.31 \\ -1.25 &amp; -0.34 \\ 1.28 &amp; 0.48 \end
 <span id="cb9-5"><a href=""></a></span>
 <span id="cb9-6"><a href=""></a><span class="bu">print</span>(<span class="st">"Best lambda: "</span>, model.alpha_)</span>
 <span id="cb9-7"><a href=""></a><span class="bu">print</span>(<span class="st">"Coefficients:"</span>, model.coef_)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="lasso-in-python-with-target-n.-of-non-zeros" class="slide level2 center">
+<h2>LASSO in Python, with target n.&nbsp;of non-zeros</h2>
+<div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href=""></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LassoLars</span>
+<span id="cb10-2"><a href=""></a></span>
+<span id="cb10-3"><a href=""></a>model <span class="op">=</span> LassoLars(alpha<span class="op">=</span><span class="dv">0</span>, max_iters<span class="op">=</span><span class="dv">10</span>)  <span class="co"># Will have at most 10 non-zeros</span></span>
+<span id="cb10-4"><a href=""></a>model.fit(X, y)</span>
+<span id="cb10-5"><a href=""></a></span>
+<span id="cb10-6"><a href=""></a><span class="bu">print</span>(<span class="st">"Coefficients:"</span>, model.coef_)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 
 </section></section>
     </div>
