@@ -1613,7 +1613,7 @@ A=\begin{bmatrix} -2.37 &amp; -1.31 \\ -1.25 &amp; -0.34 \\ 1.28 &amp; 0.48 \end
 <h2>LASSO in Python, with target n.&nbsp;of non-zeros</h2>
 <div class="sourceCode" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href=""></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LassoLars</span>
 <span id="cb10-2"><a href=""></a></span>
-<span id="cb10-3"><a href=""></a>model <span class="op">=</span> LassoLars(alpha<span class="op">=</span><span class="dv">0</span>, max_iters<span class="op">=</span><span class="dv">10</span>)  <span class="co"># Will have at most 10 non-zeros</span></span>
+<span id="cb10-3"><a href=""></a>model <span class="op">=</span> LassoLars(alpha<span class="op">=</span><span class="dv">0</span>, max_iter<span class="op">=</span><span class="dv">10</span>)  <span class="co"># Will have at most 10 non-zeros</span></span>
 <span id="cb10-4"><a href=""></a>model.fit(X, y)</span>
 <span id="cb10-5"><a href=""></a></span>
 <span id="cb10-6"><a href=""></a><span class="bu">print</span>(<span class="st">"Coefficients:"</span>, model.coef_)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
